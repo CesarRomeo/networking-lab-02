@@ -1,0 +1,83 @@
+
+! ==================================================
+! Project: IPv4 & IPv6 Static Routing Lab
+! Device: S2
+! Model: Cisco Catalyst 2960
+! IOS Version: 15.0
+! Author: César Romeo
+! ==================================================
+! Sanitized configuration for documentation purposes.
+! Passwords and credential hashes have been removed.
+! ==================================================
+
+! Basic Configuration
+
+hostname S2
+service password-encryption
+no ip domain-lookup
+
+! Dual-Stack SDM Template
+! Requires a device reload after configuration.
+
+sdm prefer dual-ipv4-and-ipv6 default
+
+! Spanning Tree Protocol
+
+spanning-tree mode pvst
+spanning-tree extend system-id
+
+! Active Interfaces
+
+interface FastEthernet0/4
+ description Connection to S1
+!
+
+interface FastEthernet0/5
+ description Connection to R2
+!
+
+! Disable Unused Interfaces
+
+interface range FastEthernet0/1 - 3
+ shutdown
+!
+
+interface range FastEthernet0/6 - 24
+ shutdown
+!
+
+interface range GigabitEthernet0/1 - 2
+ shutdown
+!
+
+! Dual-Stack Management Interface
+
+interface Vlan1
+ ip address 192.168.1.5 255.255.255.0
+ ipv6 address FE80::5 link-local
+ ipv6 address 2001:DB8:ACAD:1::5/64
+!
+
+ip default-gateway 192.168.1.1
+
+! Console Access
+
+line con 0
+ login
+!
+
+! Remote Management
+
+line vty 0 4
+ login
+!
+
+line vty 5 15
+ login
+!
+
+! Security Banner
+
+banner motd #Unauthorized access is prohibited!#
+
+end
