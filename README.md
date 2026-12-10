@@ -206,10 +206,10 @@ All verification procedures were performed using Cisco IOS commands and the Pack
 
 ### IPv4 Connectivity
 
-Connectivity between the workstation, switches, gateway and remote loopback interfaces was verified using ICMP.
+Connectivity between the workstation, switches, gateway and loopback interfaces was verified using ICMP.
 
-- [IPv4 Connectivity – Part 1](screenshots/01a-ipv4-connectivity.png)
-- [IPv4 Connectivity – Part 2](screenshots/01b-ipv4-connectivity.png)
+- [IPv4 LAN Connectivity](screenshots/01a-ipv4-lan-connectivity.png)
+- [IPv4 Loopback Connectivity](screenshots/01b-ipv4-loopback-connectivity.png)
 
 ### IPv6 Connectivity
 
@@ -220,20 +220,20 @@ IPv6 reachability was verified using ICMPv6.
 
 ### Routing Tables
 
-The IPv4 and IPv6 routing tables were inspected on both routers to verify connected, local, static and default routes.
+The IPv4 and IPv6 routing tables were inspected on both routers to verify connected, local, static and, where configured, default routes.
 
-- [R1 IPv4 Routing Table](screenshots/03a-ipv4-routing-table-r1.png)
+- [R1 IPv4 Routing Table](screenshots/03-ipv4-routing-table-r1.png)
 - [R2 IPv4 Routing Table](screenshots/03b-ipv4-routing-table-r2.png)
-- [R1 IPv6 Routing Table](screenshots/04a-ipv6-routing-table-r1.png)
+- [R1 IPv6 Routing Table](screenshots/04-ipv6-routing-table-r1.png)
 - [R2 IPv6 Routing Table](screenshots/04b-ipv6-routing-table-r2.png)
 
 ### Path Verification
 
 Traceroute was used to verify the selected next hops and forwarding paths for both protocols.
 
-- [R1 IPv4 Traceroute](screenshots/05a-ipv4-traceroute-r1.png)
+- [R1 IPv4 Traceroute](screenshots/05a-ipv4-traceroute.png)
 - [R2 IPv4 Traceroute](screenshots/05b-ipv4-traceroute-r2.png)
-- [R1 IPv6 Traceroute](screenshots/06a-ipv6-traceroute-r1.png)
+- [R1 IPv6 Traceroute](screenshots/06a-ipv6-traceroute.png)
 - [R2 IPv6 Traceroute](screenshots/06b-ipv6-traceroute-r2.png)
 
 ### ARP & MAC Address Learning
@@ -298,7 +298,25 @@ Potential future improvements include floating static routes, dynamic routing pr
     ├── diagrams/
     │   └── topology.png
     ├── screenshots/
-    │   └── Network verification evidence
+    │   ├── 01a-ipv4-lan-connectivity.png
+    │   ├── 01b-ipv4-loopback-connectivity.png
+    │   ├── 02a-ipv6-connectivity.png
+    │   ├── 02b-ipv6-connectivity.png
+    │   ├── 03-ipv4-routing-table-r1.png
+    │   ├── 03b-ipv4-routing-table-r2.png
+    │   ├── 04-ipv6-routing-table-r1.png
+    │   ├── 04b-ipv6-routing-table-r2.png
+    │   ├── 05a-ipv4-traceroute.png
+    │   ├── 05b-ipv4-traceroute-r2.png
+    │   ├── 06a-ipv6-traceroute.png
+    │   ├── 06b-ipv6-traceroute-r2.png
+    │   ├── 07a-ipv4-failover.png
+    │   ├── 07b-ipv4-path-recovery.png
+    │   ├── 08a-arp-table.png
+    │   ├── 08b-mac-address-table-s1.png
+    │   ├── 08c-mac-address-table-s2.png
+    │   ├── 09a-ipv6-neighbors-r1.png
+    │   └── 09b-ipv6-neighbors-r2.png
     ├── ipv4-ipv6-static-routing-lab.pkt
     └── README.md
 
