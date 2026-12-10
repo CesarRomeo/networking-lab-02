@@ -1,0 +1,104 @@
+
+! ==================================================
+! Project: IPv4 & IPv6 Static Routing Lab
+! Device: R1
+! Model: Cisco 2911
+! IOS Version: 15.1
+! Author: César Romeo
+! ==================================================
+! Sanitized configuration for documentation purposes.
+! Passwords and credential hashes have been removed.
+! ==================================================
+
+! Basic Configuration
+
+hostname R1
+service password-encryption
+no ip domain-lookup
+ip cef
+ip classless
+
+! Enable IPv6 Routing
+
+ipv6 unicast-routing
+
+! Loopback Interfaces
+
+interface Loopback1
+ ip address 10.1.0.1 255.255.255.0
+ ipv6 address 2001:DB8:ACAD:10::1/64
+!
+
+interface Loopback2
+ ip address 209.165.200.225 255.255.255.224
+ ipv6 address 2001:DB8:ACAD:11::1/64
+!
+
+! Inter-Router Connection
+
+interface GigabitEthernet0/0
+ description Direct connection to R2
+ ip address 172.16.1.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:2::1/64
+ duplex auto
+ speed auto
+!
+
+! LAN Connection
+
+interface GigabitEthernet0/1
+ description Direct connection to S1
+ ip address 192.168.1.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:1::1/64
+ duplex auto
+ speed auto
+!
+
+! Disable Unused Interface
+
+interface GigabitEthernet0/2
+ shutdown
+!
+
+! IPv4 Static Routing
+
+! Reach R2 Loopback1 through the shared LAN
+ip route 10.2.0.0 255.255.255.0 192.168.1.2
+
+! Reach R2 Loopback2 through the direct link
+ip route 209.165.200.192 255.255.255.224 172.16.1.2
+
+! IPv4 Default Route and Alternative Path
+ip route 0.0.0.0 0.0.0.0 172.16.1.2
+
+! IPv6 Static Routing
+
+! Reach R2 Loopback1 through the shared LAN
+ipv6 route 2001:DB8:ACAD:20::/64 2001:DB8:ACAD:1::2
+
+! Reach R2 Loopback2 through the direct link
+ipv6 route 2001:DB8:ACAD:21::/64 2001:DB8:ACAD:2::2
+
+! Console Access
+
+line con 0
+ login
+!
+
+! Remote Management
+
+line vty 0 4
+ login
+!
+
+line vty 5 15
+ login
+!
+
+! Security Banner
+
+banner motd #Unauthorized access is prohibited!#
+
+end
