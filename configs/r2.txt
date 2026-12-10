@@ -1,0 +1,98 @@
+
+! ==================================================
+! Project: IPv4 & IPv6 Static Routing Lab
+! Device: R2
+! Model: Cisco 2911
+! IOS Version: 15.1
+! Author: César Romeo
+! ==================================================
+! Sanitized configuration for documentation purposes.
+! Passwords and credential hashes have been removed.
+! ==================================================
+
+! Basic Configuration
+
+hostname R2
+service password-encryption
+no ip domain-lookup
+ip cef
+ip classless
+
+! Enable IPv6 Routing
+
+ipv6 unicast-routing
+
+! Loopback Interfaces
+
+interface Loopback1
+ ip address 10.2.0.1 255.255.255.0
+ ipv6 address 2001:DB8:ACAD:20::1/64
+!
+
+interface Loopback2
+ ip address 209.165.200.193 255.255.255.224
+ ipv6 address 2001:DB8:ACAD:21::1/64
+!
+
+! Inter-Router Connection
+
+interface GigabitEthernet0/0
+ description Direct connection to R1
+ ip address 172.16.1.2 255.255.255.0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:2::2/64
+ duplex auto
+ speed auto
+!
+
+! LAN Connection
+
+interface GigabitEthernet0/1
+ description Connection to S2
+ ip address 192.168.1.2 255.255.255.0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:1::2/64
+ duplex auto
+ speed auto
+!
+
+! Disable Unused Interface
+
+interface GigabitEthernet0/2
+ shutdown
+!
+
+! IPv4 Default Routing
+
+! Forward unknown IPv4 destinations to R1
+ip route 0.0.0.0 0.0.0.0 172.16.1.1
+
+! IPv6 Static Routing
+
+! Reach R1 Loopback1 through the shared LAN
+ipv6 route 2001:DB8:ACAD:10::/64 2001:DB8:ACAD:1::1
+
+! Reach R1 Loopback2 through the direct link
+ipv6 route 2001:DB8:ACAD:11::/64 2001:DB8:ACAD:2::1
+
+! Console Access
+
+line con 0
+ login
+!
+
+! Remote Management
+
+line vty 0 4
+ login
+!
+
+line vty 5 15
+ login
+!
+
+! Security Banner
+
+banner motd #Unauthorized access is prohibited!#
+
+end
